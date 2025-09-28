@@ -1,0 +1,103 @@
+import { NavUser } from '@/components/nav-user';
+import {
+    Sidebar,
+    SidebarContent,
+    SidebarFooter,
+    SidebarHeader,
+    SidebarMenu,
+    SidebarMenuButton,
+    SidebarMenuItem,
+} from '@/components/ui/sidebar';
+import { dashboard } from '@/routes';
+import { type NavItem } from '@/types';
+import { Link } from '@inertiajs/react';
+import { Calendar, File, LayoutGrid, ScrollText, FlaskConical, Snail, Sparkles, Sprout, Tractor, User } from 'lucide-react';
+import AppLogo from './app-logo';
+import { NavMainCollapsible } from './nav-main';
+
+const mainNavItems: NavItem[] = [
+    {
+        title: 'Dashboard',
+        href: dashboard(),
+        icon: LayoutGrid,
+    },
+    {
+        title: 'Recommendation',
+        href: '/recommendation',
+        icon: Sparkles,
+
+        items: [
+            {
+                title: 'Crop',
+                href: '/recommendation/crop',
+                icon: Sprout,
+            },
+            {
+                title: 'Fertilizer',
+                href: '/recommendation/fertilizer',
+                icon: FlaskConical,
+            },
+            {
+                title: 'Pesticide',
+                href: '/recommendation/pesticide',
+                icon: Snail,
+            },
+        ],
+    },
+    {
+        title: 'Management',
+        href: '/management',
+        icon: File,
+
+        items: [
+            {
+                title: 'Farmers',
+                href: '/management/farmer',
+                icon: User,
+            },
+            {
+                title: 'Farms',
+                href: '/management/farm',
+                icon: Tractor,
+            }
+        ]
+    },
+    {
+        title: 'Crops',
+        href: '/crops',
+        icon: Calendar,
+    },
+    {
+        title: 'Reports',
+        href: '/reports',
+        icon: ScrollText,
+    }
+];
+
+
+export function AppSidebar() {
+    return (
+        <Sidebar collapsible="icon" variant="sidebar">
+            <SidebarHeader>
+                <SidebarMenu>
+                    <SidebarMenuItem>
+                        <SidebarMenuButton size="lg" asChild>
+                            <Link href={dashboard()} prefetch>
+                                <AppLogo />
+                            </Link>
+                        </SidebarMenuButton>
+                    </SidebarMenuItem>
+                </SidebarMenu>
+            </SidebarHeader>
+
+            <SidebarContent>
+                <NavMainCollapsible items={mainNavItems} />
+            </SidebarContent>
+
+            <SidebarFooter>
+                {/* <NavFooter items={footerNavItems} className="mt-auto" /> */}
+                <NavUser />
+            </SidebarFooter>
+        </Sidebar>
+    );
+}
